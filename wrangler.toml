@@ -1,0 +1,16 @@
+name = "news-editor"
+main = "worker/index.js"
+compatibility_date = "2024-11-01"
+
+# Статика собранного фронтенда + связка с Worker.
+# run_worker_first = true → Worker обрабатывает все запросы; /api/* идёт в прокси,
+# остальное он делегирует ASSETS (с SPA-фолбэком на index.html).
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# Секрет задаётся не здесь, а командой:
+#   wrangler secret put ANTHROPIC_API_KEY
+# Для локального запуска положите ключ в .dev.vars (см. .dev.vars.example).
